@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "name": "equipment-notes",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "installCommand": null
+}
