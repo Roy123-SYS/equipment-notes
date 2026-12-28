@@ -443,3 +443,119 @@ img, svg { max-width: 100%; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ==========================================================================
+   优化增强组件
+   ========================================================================== */
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 200;
+  background: linear-gradient(90deg, var(--primary), var(--teal));
+  transition: width .08s linear;
+}
+
+/* 按现场症状快速定位 */
+.scenario-block {
+  margin: 18px 0 22px; padding: 16px 18px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.scenario-title {
+  display: block; font-size: 13px; font-weight: 700;
+  color: var(--text-muted); letter-spacing: .04em; margin-bottom: 10px;
+}
+.scenario-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.scenario-chip {
+  border: 1px solid var(--border); background: var(--surface-soft);
+  color: var(--text-secondary); border-radius: 999px;
+  padding: 6px 13px; font-size: 13px; transition: all .18s ease;
+}
+.scenario-chip:hover {
+  border-color: var(--primary); color: var(--primary);
+  background: var(--primary-soft); transform: translateY(-1px);
+}
+
+/* 关于页：能力侧重（替代自评百分比） */
+.focus-list { display: grid; gap: 16px; margin-top: 16px; }
+.focus-group {
+  padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--surface-soft);
+}
+.focus-level {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  color: var(--primary); background: var(--primary-soft);
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 9px;
+}
+.focus-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.focus-tags span {
+  font-size: 13px; color: var(--text-secondary);
+  padding: 4px 10px; border-radius: 7px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+
+/* 联系方式 */
+.contact-lines { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+.contact-lines a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.inline-copy {
+  border: 1px dashed var(--border-strong); background: var(--surface);
+  color: var(--primary); border-radius: 6px; padding: 1px 8px;
+  font-size: inherit; font-weight: 600; transition: all .15s ease;
+}
+.inline-copy:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+/* 工具页相关笔记 */
+.tool-related {
+  margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--border);
+  font-size: 13px; color: var(--text-muted);
+}
+.tool-related a { color: var(--primary); }
+.tool-related a:hover { text-decoration: underline; }
+
+/* 文章操作条 / 上下篇 / 交流纠错 */
+.article-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.action-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--text-secondary); border-radius: var(--radius-sm);
+  padding: 7px 13px; font-size: 13px; transition: all .18s ease;
+}
+.action-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.article-pager {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border);
+}
+.pager-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 14px 16px; border: 1px solid var(--border);
+  border-radius: var(--radius-sm); background: var(--surface-soft);
+  transition: all .18s ease;
+}
+.pager-item:hover { border-color: var(--primary); background: var(--primary-soft); }
+.pager-item small { font-size: 12px; color: var(--text-muted); }
+.pager-item span { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.5; }
+.pager-next { text-align: right; }
+.article-contact {
+  margin-top: 22px; padding: 16px 18px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surface-soft); font-size: 13px; color: var(--text-secondary);
+}
+.article-contact strong { display: block; color: var(--text); margin-bottom: 4px; }
+.article-contact p { margin: 0; }
+.article-contact a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .article-pager { grid-template-columns: 1fr; }
+  .pager-next { text-align: left; }
+}
+
+/* 打印 / 导出 PDF */
+@media print {
+  .site-header, .site-footer, .article-aside, .article-actions,
+  .article-pager, .reading-progress, .search-overlay, .menu-btn { display: none !important; }
+  body { background: #fff; color: #000; }
+  .article-page { padding: 0; }
+  .article-main { padding: 0; box-shadow: none; border: none; }
+  .prose { max-width: none; }
+  .article-contact { border: 1px solid #ccc; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 10px; color: #666; }
+}

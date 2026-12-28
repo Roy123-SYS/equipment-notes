@@ -9,6 +9,34 @@
   const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
   const articleMap = Object.fromEntries(ARTICLES.map(a => [a.id, a]));
   const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  const articleUrl = id => "articles/" + id + ".html";
+  const plainText = html => String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const plainIndex = Object.fromEntries(ARTICLES.map(a => [a.id, plainText(a.body)]));
+  const SYNONYMS = {
+    "料花": ["银丝", "气泡", "流痕", "夹气", "背压"],
+    "气泡": ["料花", "银丝", "水解", "干燥", "夹气"],
+    "流痕": ["料花", "熔接痕", "冷料", "喷射"],
+    "冲线": ["包胶", "TPU", "V-P切换", "分段"],
+    "缩水": ["保压", "补缩", "V-P切换"],
+    "飞边": ["溢胶", "锁模力", "分型面"],
+    "黑点": ["碳化", "降解", "清料", "热历史"],
+    "温度": ["热历史", "停留时间", "料筒", "降解"],
+    "5why": ["5Why", "根因", "故障闭环"],
+    "vp": ["V-P切换", "转保压", "保压"]
+  };
+  function searchArticles(kw) {
+    const q = kw.trim().toLowerCase();
+    if (!q) return [];
+    const terms = [q];
+    for (const [key, vals] of Object.entries(SYNONYMS)) {
+      if (q.includes(key.toLowerCase()) || key.toLowerCase().includes(q)) terms.push(...vals.map(v => v.toLowerCase()));
+    }
+    return ARTICLES.filter(a => {
+      const meta = [a.title, a.subtitle, a.excerpt, ...a.tags, catMap[a.category].name].join(" ").toLowerCase();
+      const full = (meta + " " + plainIndex[a.id]).toLowerCase();
+      return terms.some(t => full.includes(t));
+    });
+  }
 
   /* ---------------------------- 主题与年份 ---------------------------- */
   const savedTheme = localStorage.getItem("notes-theme");
@@ -41,10 +69,10 @@
           <span class="badge">${cat.name}</span>
           <span class="read-time">${a.readTime}</span>
         </div>
-        <h3><a href="#/article/${a.id}">${esc(a.title)}</a></h3>
+        <h3><a href="${articleUrl(a.id)}">${esc(a.title)}</a></h3>
         <p class="excerpt">${esc(a.excerpt)}</p>
         <div class="tag-row">${a.tags.slice(0, 3).map(t => `<span class="tag"># ${esc(t)}</span>`).join("")}</div>
-        <div class="card-meta"><span>${a.date}</span><a class="more" href="#/article/${a.id}">阅读全文 →</a></div>
+        <div class="card-meta"><span>${a.date}</span><a class="more" href="${articleUrl(a.id)}">阅读全文 →</a></div>
       </article>`;
   }
 
@@ -80,15 +108,19 @@
   /* ------------------------------ 知识库页 ---------------------------- */
   let libCategory = "all";
   let libKeyword = "";
+  const SCENARIOS = [
+    { label: "料花 / 气泡 / 银丝", kw: "料花", cat: "injection" },
+    { label: "流痕 / 熔接痕 / 冷料", kw: "流痕", cat: "injection" },
+    { label: "缩水 / 缺料 / 保压", kw: "缩水", cat: "injection" },
+    { label: "飞边 / 溢胶 / 锁模", kw: "飞边", cat: "injection" },
+    { label: "黑点 / 发黄 / 降解", kw: "降解", cat: "injection" },
+    { label: "故障停机 / OEE", kw: "故障", cat: "equipment" }
+  ];
 
   function renderLibrary() {
-    const list = ARTICLES.filter(a => {
-      const catOk = libCategory === "all" || a.category === libCategory;
-      const kw = libKeyword.trim().toLowerCase();
-      const kwOk = !kw || [a.title, a.subtitle, a.excerpt, ...a.tags, catMap[a.category].name]
-        .join(" ").toLowerCase().includes(kw);
-      return catOk && kwOk;
-    });
+    const hits = searchArticles(libKeyword);
+    const hitSet = new Set(hits.map(a => a.id));
+    const list = ARTICLES.filter(a => (libCategory === "all" || a.category === libCategory) && (!libKeyword.trim() || hitSet.has(a.id)));
     const chips = [{ id: "all", name: "全部" }, ...CATEGORIES].map(c => `
       <button type="button" class="filter-chip ${libCategory === c.id ? "active" : ""}" data-cat="${c.id}">${c.name}</button>`).join("");
     $("#view").innerHTML = `
@@ -105,11 +137,22 @@
             <input id="libSearch" type="search" placeholder="筛选标题、标签…" value="${esc(libKeyword)}" />
           </label>
         </div>
+        <div class="scenario-block">
+          <span class="scenario-title">按现场症状快速定位</span>
+          <div class="scenario-list">
+            ${SCENARIOS.map(s => `<button type="button" class="scenario-chip" data-kw="${esc(s.kw)}" data-cat="${s.cat}">${esc(s.label)} →</button>`).join("")}
+          </div>
+        </div>
         <p class="result-count">共 ${list.length} 篇文章</p>
         <div class="article-grid">${list.length ? list.map(articleCard).join("") : '<div class="empty-state" style="grid-column:1/-1">没有找到匹配的文章，换个关键词试试。</div>'}</div>
       </div></section>`;
 
     $$(".filter-chip", $("#view")).forEach(btn => btn.addEventListener("click", () => {
+      libCategory = btn.dataset.cat;
+      renderLibrary();
+    }));
+    $$(".scenario-chip", $("#view")).forEach(btn => btn.addEventListener("click", () => {
+      libKeyword = btn.dataset.kw;
       libCategory = btn.dataset.cat;
       renderLibrary();
     }));
@@ -137,7 +180,15 @@
     headings.forEach((h, i) => {
       bodyHtml = bodyHtml.replace(`<h2>${h.text}</h2>`, `<h2 id="${h.id}">${h.text}</h2>`);
     });
-    const related = ARTICLES.filter(x => x.category === a.category && x.id !== a.id).slice(0, 4);
+    const related = ARTICLES
+      .filter(x => x.id !== a.id)
+      .map(x => ({ x, score: (x.category === a.category ? 2 : 0) + x.tags.filter(t => a.tags.includes(t)).length }))
+      .sort((p, q) => q.score - p.score || q.x.date.localeCompare(p.x.date))
+      .slice(0, 4)
+      .map(p => p.x);
+    const idx = ARTICLES.findIndex(x => x.id === a.id);
+    const prev = ARTICLES[idx + 1] || null;
+    const next = ARTICLES[idx - 1] || null;
 
     $("#view").innerHTML = `
       <div class="article-page" style="--cat-color:${cat.color}">
@@ -160,6 +211,19 @@
               <div class="article-tags">
                 <span class="label">标签：</span>${a.tags.map(t => `<span class="tag"># ${esc(t)}</span>`).join("")}
               </div>
+              <div class="article-actions">
+                <button type="button" class="action-btn" data-copy-link>复制本文链接</button>
+                <button type="button" class="action-btn" data-print>打印 / 存 PDF</button>
+                <a class="action-btn" href="mailto:467513166@qq.com?subject=${encodeURIComponent("设备手记纠错：" + a.title)}">发现错误？联系作者</a>
+              </div>
+              <nav class="article-pager" aria-label="上下篇">
+                ${prev ? `<a class="pager-item" href="${articleUrl(prev.id)}"><small>← 上一篇</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}
+                ${next ? `<a class="pager-item pager-next" href="${articleUrl(next.id)}"><small>下一篇 →</small><span>${esc(next.title)}</span></a>` : '<span></span>'}
+              </nav>
+              <div class="article-contact">
+                <strong>关于本文 · 交流或纠错</strong>
+                <p>文中参数均标注适用条件，具体请以设备厂家手册与现场实测为准。欢迎补充现场案例或指出错误：邮箱 <a href="mailto:467513166@qq.com">467513166@qq.com</a> · 手机 / 微信同号 <button type="button" class="inline-copy" data-copy-wechat>17666200715</button></p>
+              </div>
             </article>
             <aside class="article-aside">
               <div class="aside-box">
@@ -168,7 +232,7 @@
               </div>
               <div class="aside-box">
                 <h3>相关笔记</h3>
-                <ul class="related-list">${related.map(r => `<li><a href="#/article/${r.id}">${esc(r.title)}</a><small>${r.date} · ${r.readTime}</small></li>`).join("")}</ul>
+                <ul class="related-list">${related.map(r => `<li><a href="${articleUrl(r.id)}">${esc(r.title)}</a><small>${r.date} · ${r.readTime}</small></li>`).join("")}</ul>
               </div>
             </aside>
           </div>
@@ -179,6 +243,33 @@
       const target = document.getElementById(el.dataset.scroll);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }));
+    bindArticleActions($("#view"));
+  }
+
+  function copyText(text, btn) {
+    const done = () => {
+      if (!btn) return;
+      const old = btn.textContent;
+      btn.textContent = "已复制 ✓";
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } finally { ta.remove(); }
+  }
+  function bindArticleActions(root) {
+    const r = root || document;
+    $$("[data-copy-link]", r).forEach(btn => btn.addEventListener("click", () => copyText(location.href, btn)));
+    $$("[data-copy-wechat]", r).forEach(btn => btn.addEventListener("click", () => copyText(SITE.wechat, btn)));
+    $$("[data-print]", r).forEach(btn => btn.addEventListener("click", () => window.print()));
   }
 
   /* ------------------------------ 实用工具页 -------------------------- */
@@ -202,6 +293,7 @@
             </div>
             <div class="result-panel" id="oeeResult"></div>
             <p class="formula-note">OEE = (运行时间/计划时间) × (理想节拍×总产量/60/运行时间) × (良品数/总产量)</p>
+            <p class="tool-related">相关笔记：<a href="articles/tpm-three-steps.html">TPM 落地三个台阶</a> · <a href="articles/fault-statistics-coding.html">故障分类编码</a> · <a href="articles/clear-six-sources.html">清除六源</a></p>
           </div>
 
           <div class="tool-card">
@@ -213,6 +305,7 @@
             </div>
             <div class="result-panel" id="clampResult"></div>
             <p class="formula-note">F(ton) ≈ 面积(cm²) × 压力(MPa) × 0.0102 × 安全系数；常用模腔压力 20~50 MPa</p>
+            <p class="tool-related">相关笔记：<a href="articles/scientific-injection-verification.html">科学注塑落地三步</a> · <a href="articles/injection-five-elements.html">注塑工艺五要素</a> · <a href="articles/injection-defects.html">注塑缺陷速查</a></p>
           </div>
 
           <div class="tool-card full">
@@ -224,6 +317,7 @@
             </div>
             <div class="result-panel" id="mResult"></div>
             <p class="formula-note">运行时间 = 计划总时间 − 维修时长；MTBF = 运行时间 / 故障次数；MTTR = 维修时长 / 故障次数；可用率 = 运行时间 / 计划总时间</p>
+            <p class="tool-related">相关笔记：<a href="articles/fault-statistics-coding.html">故障分类编码</a> · <a href="articles/fault-closure.html">故障分析与改善闭环</a> · <a href="articles/spare-and-acceptance.html">备件管理与选型验收</a></p>
           </div>
         </div>
       </div></section>`;
@@ -290,12 +384,10 @@
 
   /* ------------------------------ 关于页 ----------------------------- */
   function renderAbout() {
-    const skills = [
-      ["设备保全体系与 TPM 推进", "90%"],
-      ["注塑工艺与缺陷诊断", "88%"],
-      ["机械 / 液压 / 电气综合排障", "85%"],
-      ["备件、成本与项目管理", "80%"],
-      ["AI 工具与数据化应用", "78%"]
+    const focusAreas = [
+      ["核心主攻", ["设备保全体系与 TPM 推进", "注塑工艺与缺陷诊断"]],
+      ["熟练应用", ["机械 / 液压 / 电气综合排障", "备件、成本与项目管理"]],
+      ["持续深化", ["AI 工具与数据化应用", "现场知识沉淀与团队带教"]]
     ];
     $("#view").innerHTML = `
       <section class="page-header"><div class="container">
@@ -321,18 +413,21 @@
               <li>个人经验：能力成长路径、知识沉淀习惯与现场管理心得</li>
             </ul>
             ${SITE.contact ? `<div class="contact-box">
-              <strong>交流与合作</strong>
-              欢迎就设备管理、注塑工艺改善或 AI 落地实践交流讨论。<br />
-              联系方式：<span id="contactInfo">${esc(SITE.contact)}</span>
+              <strong>交流、纠错与合作</strong>
+              欢迎就设备管理、注塑工艺改善或 AI 落地实践交流讨论，也欢迎指出文中参数或结论的适用边界。<br />
+              <div class="contact-lines">
+                <span>邮箱：<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></span>
+                <span>手机 / 微信同号：<button type="button" class="inline-copy" data-copy-wechat>${esc(SITE.wechat)}</button></span>
+              </div>
             </div>` : ""}
           </div>
           <div class="about-card">
             <h2>能力侧重</h2>
-            <div class="skill-list">
-              ${skills.map(([name, val]) => `
-                <div class="skill-item">
-                  <div class="skill-row"><span>${name}</span><span>${val}</span></div>
-                  <div class="skill-bar"><i style="width:${val}"></i></div>
+            <div class="focus-list">
+              ${focusAreas.map(([level, items]) => `
+                <div class="focus-group">
+                  <span class="focus-level">${level}</span>
+                  <div class="focus-tags">${items.map(i => `<span>${esc(i)}</span>`).join("")}</div>
                 </div>`).join("")}
             </div>
             <h2 style="margin-top:28px">分享原则</h2>
@@ -345,6 +440,7 @@
           </div>
         </div>
       </div></section>`;
+    bindArticleActions($("#view"));
   }
 
   /* ------------------------------ 全局搜索 --------------------------- */
@@ -355,12 +451,12 @@
   function updateSearch() {
     const kw = searchInput.value.trim().toLowerCase();
     if (!kw) {
-      searchResults.innerHTML = `<div class="search-hint">输入关键词搜索文章标题、摘要与标签，例如「保压」「5Why」「知识库」</div>`;
+      searchResults.innerHTML = `<div class="search-hint">支持全文检索与同义词联想，例如「料花」「背压」「V-P切换」「5Why」</div>`;
       return;
     }
-    const hits = ARTICLES.filter(a => [a.title, a.subtitle, a.excerpt, ...a.tags, catMap[a.category].name].join(" ").toLowerCase().includes(kw));
-    searchResults.innerHTML = hits.length ? hits.map(a => `
-      <a class="search-item" href="#/article/${a.id}">
+    const hits = searchArticles(kw);
+    searchResults.innerHTML = hits.length ? hits.slice(0, 12).map(a => `
+      <a class="search-item" href="${articleUrl(a.id)}">
         <strong>${esc(a.title)}</strong>
         <span>${catMap[a.category].name} · ${esc(a.excerpt.slice(0, 56))}…</span>
       </a>`).join("") : '<div class="search-hint">没有找到相关文章</div>';
@@ -430,4 +526,19 @@
   window.addEventListener("hashchange", route);
   renderHomeStatic();
   route();
+
+  /* ---------------------------- 阅读进度与离线缓存 -------------------- */
+  const progressEl = $("#readingProgress");
+  if (progressEl) {
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+  }
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();

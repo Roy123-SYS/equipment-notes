@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roy123-sys.github.io/equipment-notes/sitemap.xml

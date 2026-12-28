@@ -7,7 +7,10 @@ const SITE = {
   title: "设备手记",
   owner: "设备管理专家",
   tagline: "设备管理、注塑工艺与 AI 应用实践",
-  contact: "",
+  url: "https://roy123-sys.github.io/equipment-notes",
+  email: "467513166@qq.com",
+  wechat: "17666200715",
+  contact: "邮箱 467513166@qq.com · 手机 / 微信同号 17666200715",
   credentials: [
      "TTT 内训师",
      "电工  高级工",

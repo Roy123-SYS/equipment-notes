@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>设备手记</title>
+    <link>https://roy123-sys.github.io/equipment-notes/</link>
+    <description>设备管理、注塑工艺与 AI 应用实践，设备工程师的公开知识库</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Thu, 24 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <atom:link href="https://roy123-sys.github.io/equipment-notes/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>改善必须回归标准：TPM 闭环的「标准修订门」与五问验收</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/improvement-return-to-standard.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/improvement-return-to-standard.html</guid>
+      <pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+      <category>设备管理</category>
+      <description>为什么加个挡板、换个传感器之后，同类问题还会在新设备、新产线上重演？本文给出四类标准清单、标准修订门、确认卡与五问验收机制。</description>
+    </item>
+    <item>
+      <title>案例复盘：提高温度不是解决方案——一次 TPU 成型异常的根因收敛</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/tpu-temperature-root-cause.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/tpu-temperature-root-cause.html</guid>
+      <pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+      <category>注塑技术</category>
+      <description>某聚酯型 TPU 小件包胶按标准温度生产出现缩水与料花，现场习惯性升温压制。两轮现场实证后，真正的原因藏在背压、分段逻辑与螺杆长径比里。</description>
+    </item>
+    <item>
+      <title>成型温度、停留时间与螺杆长径比：用「热历史」划出安全窗口</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/thermal-history-screw-ld.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/thermal-history-screw-ld.html</guid>
+      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
+      <category>注塑技术</category>
+      <description>为什么外观更光亮、流动更顺畅有时恰恰是材料已经降解的信号？从设定温度、平均停留时间与螺杆剪切热的关系讲起。</description>
+    </item>
+    <item>
+      <title>设备工程师的能力地图与成长路径</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/engineer-growth-map.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/engineer-growth-map.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <category>个人经验</category>
+      <description>把设备工程师的能力拆成五个维度、四个成长阶段，给出每个阶段该重点补什么、该拿什么成果来证明自己。</description>
+    </item>
+    <item>
+      <title>科学注塑落地三步：模具可行、机台可行、参数合理</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/scientific-injection-verification.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/scientific-injection-verification.html</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <category>注塑技术</category>
+      <description>把经验调机拆成可验证的三段：模具空运行与运水检查、机台重复精度体检、粘度曲线法与保压转折点法，最终把设定点放进成型窗口中心。</description>
+    </item>
+    <item>
+      <title>设备管理应从故障统计开始：一套可直接用的故障分类编码</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/fault-statistics-coding.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/fault-statistics-coding.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:00:00 GMT</pubDate>
+      <category>设备管理</category>
+      <description>把「设备坏了」拆解成责任、发现时机、现象、原因、预防改善五个维度的编码体系，让每台设备的故障真正可被排序、可被复盘。</description>
+    </item>
+    <item>
+      <title>用 AI 搭一个设备维修知识库：从履历检索到故障助手</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/ai-maintenance-kb.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/ai-maintenance-kb.html</guid>
+      <pubDate>Sat, 19 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 应用</category>
+      <description>拆解设备维修知识库的四步落地路径：数据结构化、知识切片、检索增强与幻觉防控，并给出可直接套用的问答提示词模板。</description>
+    </item>
+    <item>
+      <title>清除六源：把全员改善变成可衡量的现场机制</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/clear-six-sources.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/clear-six-sources.html</guid>
+      <pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
+      <category>设备管理</category>
+      <description>全员改善最容易变成一阵风。本文拆解六源的定义、查找方法、四项衡量指标与活动原则，让一线提案有渠道、有反馈、有统计。</description>
+    </item>
+    <item>
+      <title>TPM 落地：从「事后救火」到「自主保全」的三个台阶</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/tpm-three-steps.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/tpm-three-steps.html</guid>
+      <pubDate>Thu, 17 Dec 2026 16:00:00 GMT</pubDate>
+      <category>设备管理</category>
+      <description>TPM 不是一套表格，而是一套以设备全生命周期为对象的改善机制。本文拆解从修复性保全到预防保全、再到自主保全的递进逻辑与落地顺序。</description>
+    </item>
+    <item>
+      <title>零依赖本地工作台：设备组数字化的低成本起步路径</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/low-cost-digital-workbench.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/low-cost-digital-workbench.html</guid>
+      <pubDate>Wed, 16 Dec 2026 16:00:00 GMT</pubDate>
+      <category>设备管理</category>
+      <description>从一个以解决实际痛点为目标的本地 Web 工作台出发，总结「极简部署、单机起步、共享协同、表单兼容、低门槛推广」五条原则与共享汇总机制。</description>
+    </item>
+    <item>
+      <title>AI 赋能设备运维：从数据治理到试点推广的务实路线</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/ai-ops-roadmap.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/ai-ops-roadmap.html</guid>
+      <pubDate>Tue, 15 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 应用</category>
+      <description>把「AI 运维」拆解成数据底座、四大业务场景、试点四阶段与 KPI 评估，避开贪大求全与把目标数字当承诺的常见误区。</description>
+    </item>
+    <item>
+      <title>注塑不良五维原因拆解：14 类常见缺陷速查框架</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/five-dimension-defects.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/five-dimension-defects.html</guid>
+      <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
+      <category>注塑技术</category>
+      <description>把料花、气泡、变形、结合线、冷料、顶白、黑点、浮纤、应力痕、尺寸偏大、流痕、发脆等高频不良，整理成按五维展开的排查骨架。</description>
+    </item>
+    <item>
+      <title>注塑工艺五要素：温度、压力、速度、时间、位置的调试逻辑</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/injection-five-elements.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/injection-five-elements.html</guid>
+      <pubDate>Sun, 13 Dec 2026 16:00:00 GMT</pubDate>
+      <category>注塑技术</category>
+      <description>把一次注塑拆成填充、保压、冷却、脱模四个阶段，讲清各阶段温度/压力/速度/时间/位置的联动关系与推荐调试顺序。</description>
+    </item>
+    <item>
+      <title>用胜任力矩阵带团队：从「按指导工作」到「指导他人」</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/competency-matrix.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/competency-matrix.html</guid>
+      <pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate>
+      <category>个人经验</category>
+      <description>四档胜任程度与六维评估模型的实操框架：让能力评价有事例与数据支撑，让培训与职级晋升不再靠印象。</description>
+    </item>
+    <item>
+      <title>点检与保养基准书：让「每天打勾」变成真正的预防</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/inspection-standard.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/inspection-standard.html</guid>
+      <pubDate>Wed, 09 Dec 2026 16:00:00 GMT</pubDate>
+      <category>设备管理</category>
+      <description>点检表上写「检查油压是否正常」等于没写。本文给出「五定」框架、量化判据的设计方法与点检/保养/巡检的职责边界。</description>
+    </item>
+    <item>
+      <title>AI 辅助编写点检表、SOP 与改善报告的实操方法</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/ai-sop-assistant.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/ai-sop-assistant.html</guid>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+      <category>AI 应用</category>
+      <description>按「给材料—定结构—设红线」三段式，把 AI 用在点检基准、作业指导书和改善报告的初稿生成上，并明确必须人工复核的内容。</description>
+    </item>
+    <item>
+      <title>注塑缺陷速查：缩水、飞边、烧焦、熔接痕的成因与对策</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/injection-defects.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/injection-defects.html</guid>
+      <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
+      <category>注塑技术</category>
+      <description>整理四类高频注塑缺陷的现象特征、优先排查顺序与工艺/模具/材料三个维度的对策，避免「一有缩水就加保压」的惯性误判。</description>
+    </item>
+    <item>
+      <title>我把现场经验沉淀成知识库的 5 个习惯</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/knowledge-habits.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/knowledge-habits.html</guid>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 GMT</pubDate>
+      <category>个人经验</category>
+      <description>分享五个坚持下来并不费力、但长期复利明显的习惯，以及一张一页纸故障案例卡的最小模板。</description>
+    </item>
+    <item>
+      <title>故障分析与改善闭环：用 5Why 把问题真正关掉</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/fault-closure.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/fault-closure.html</guid>
+      <pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate>
+      <category>设备管理</category>
+      <description>从故障记录的四个必备字段出发，结合真实感的 5Why 追因链条，给出一套可验证的再发防止与横向展开清单。</description>
+    </item>
+    <item>
+      <title>螺杆与料筒：磨损判断、保养要点与寿命管理</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/screw-barrel-care.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/screw-barrel-care.html</guid>
+      <pubDate>Thu, 19 Nov 2026 16:00:00 GMT</pubDate>
+      <category>注塑技术</category>
+      <description>从螺杆三段结构出发，讲解异常磨损的典型部位与症状对应关系，给出清料、防冷启动、间隙测量与寿命记录的实操要点。</description>
+    </item>
+    <item>
+      <title>预测性维护第一步：不需要上大模型，先把数据采对</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/ai-pdm-first-mile.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/ai-pdm-first-mile.html</guid>
+      <pubDate>Sun, 15 Nov 2026 16:00:00 GMT</pubDate>
+      <category>AI 应用</category>
+      <description>从状态量与过程量的区分讲起，给出常见部件的监测信号与异常特征对照表，说明如何从阈值告警一步步走向趋势与模型预测。</description>
+    </item>
+    <item>
+      <title>备件管理与设备选型验收：把成本控制在采购之前</title>
+      <link>https://roy123-sys.github.io/equipment-notes/articles/spare-and-acceptance.html</link>
+      <guid isPermaLink="true">https://roy123-sys.github.io/equipment-notes/articles/spare-and-acceptance.html</guid>
+      <pubDate>Wed, 11 Nov 2026 16:00:00 GMT</pubDate>
+      <category>设备管理</category>
+      <description>用 ABC 分类与安全库存公式搭建备件策略，并给出设备到厂后从开箱到试产的四阶段验收清单，避免「买回来才发现不好用」。</description>
+    </item>
+  </channel>
+</rss>
